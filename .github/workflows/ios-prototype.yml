@@ -1,0 +1,40 @@
+name: Build iOS prototype IPA
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios-prototype
+        run: xcodegen generate
+      - name: Build unsigned iPhone app
+        working-directory: ios-prototype
+        run: |
+          xcodebuild \
+            -project NetMirrorPrototype.xcodeproj \
+            -scheme NetMirrorPrototype \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        working-directory: ios-prototype
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/NetMirrorPrototype.app Payload/
+          /usr/bin/zip -qr NetMirrorPrototype-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetMirrorPrototype-unsigned-ipa
+          path: ios-prototype/NetMirrorPrototype-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

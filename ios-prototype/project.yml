@@ -1,0 +1,22 @@
+name: NetMirrorPrototype
+options:
+  bundleIdPrefix: local.netmirror
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  NetMirrorPrototype:
+    type: application
+    platform: iOS
+    sources:
+      - path: NetMirrorPrototype
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.netmirror.prototype
+        PRODUCT_NAME: NetMirror Prototype
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
