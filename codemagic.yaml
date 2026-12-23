@@ -1,0 +1,32 @@
+workflows:
+  netmirror-ios-unsigned:
+    name: NetMirror iOS unsigned IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate the Xcode project
+        script: xcodegen generate --spec project.yml
+        working_directory: ios-prototype
+      - name: Build the iPhone app without signing
+        script: |
+          xcodebuild \
+            -project NetMirrorPrototype.xcodeproj \
+            -scheme NetMirrorPrototype \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+        working_directory: ios-prototype
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/NetMirrorPrototype.app Payload/
+          /usr/bin/zip -qr NetMirrorPrototype-unsigned.ipa Payload
+        working_directory: ios-prototype
+    artifacts:
+      - ios-prototype/NetMirrorPrototype-unsigned.ipa
