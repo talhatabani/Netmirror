@@ -24,8 +24,9 @@ workflows:
         working_directory: ios-prototype
       - name: Package unsigned IPA
         script: |
+          set -euo pipefail
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/NetMirrorPrototype.app Payload/
+          cp -R "build/Build/Products/Release-iphoneos/NetMirror Prototype.app" Payload/
           /usr/bin/zip -qr NetMirrorPrototype-unsigned.ipa Payload
         working_directory: ios-prototype
     artifacts:
