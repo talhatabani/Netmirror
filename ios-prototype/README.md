@@ -1,11 +1,15 @@
-# NetMirror iOS prototype
+# NetMirror iOS
 
-A native SwiftUI UI-only prototype with local sample cards. No network, stream extraction, verification bypass, or third-party service integration is included.
+Native SwiftUI app for a personal video library. It imports video files the user selects in Files, keeps an app-managed copy on the iPhone, and plays that copy with AVKit. The library supports search, saved videos, recently played items, and removal with a confirmation step.
 
-## Build and sideload plan
+## Scope
 
-1. Build the iOS app on a hosted macOS/Xcode runner and export an unsigned IPA artifact.
-2. Install and sign the IPA from a Windows PC using a sideloading tool and the user's Apple ID.
-3. Free Apple ID sideload builds generally expire after seven days and have app limits; refresh/reinstall with the same Apple ID.
+The checked-in Android project is a decompiled APK, not the original editable source. It does not provide a documented catalog API or a licensed video service integration. This iOS app therefore does not scrape streaming sites, extract hidden playback URLs, or automate ad/verification bypasses. Online catalog and playback features need an authorized API and content source.
 
-A real device build still needs to be tried on the target iPhone. The prototype currently contains Swift source only; an Xcode project and cloud workflow are the next setup step.
+## Build and sideload
+
+1. Codemagic generates an Xcode project from `project.yml`, builds the app, and packages an unsigned IPA.
+2. Sign and install the IPA with a sideloading tool and the user's Apple ID.
+3. With a free Apple ID, the signed app normally needs refreshing every seven days.
+
+The app targets iOS 16 and later. A target-device build and playback check should be done after the next Codemagic run.
