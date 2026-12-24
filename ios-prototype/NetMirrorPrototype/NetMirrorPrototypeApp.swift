@@ -4,7 +4,7 @@ import SwiftUI
 struct NetMirrorPrototypeApp: App {
     var body: some Scene {
         WindowGroup {
-            LibraryView()
+            ContentView()
                 .preferredColorScheme(.dark)
         }
     }
